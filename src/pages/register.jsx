@@ -21,6 +21,7 @@ const Register = () => {
     register,
     handleSubmit,
     formState: { errors },
+    reset,
   } = useForm();
 
   const handleRegister = async (data) => {
@@ -30,7 +31,7 @@ const Register = () => {
 
       const response = await registerUser(data);
       setAuth(response.user, response.token);
-
+      reset();
       navigate("/");
     } catch (error) {
       setServerError(

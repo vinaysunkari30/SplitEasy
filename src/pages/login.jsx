@@ -23,6 +23,7 @@ const Login = () => {
     register,
     handleSubmit,
     formState: { errors },
+    reset,
   } = useForm();
 
   const handleLogin = async (data) => {
@@ -33,7 +34,7 @@ const Login = () => {
       const response = await loginUser(data);
 
       setAuth(response.user, response.token);
-
+      reset();
       navigate("/");
     } catch (error) {
       setServerError(
@@ -116,7 +117,7 @@ const Login = () => {
                   )}
                 </button>
               </div>
-              
+
               <LoadingButton
                 loading={loading}
                 loadingText="Signing in..."
