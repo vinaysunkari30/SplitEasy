@@ -16,7 +16,7 @@ import {
   updateExpense,
   deleteExpense,
   getExpenses,
-} from "../../api/expensesAPI";
+} from "../../api/expensesApi";
 
 import Modal from "../common/modal";
 import TextInput from "../common/textInput";

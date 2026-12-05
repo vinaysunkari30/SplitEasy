@@ -5,7 +5,7 @@ import groupsStore from "../store/groupsStore";
 import GroupMembers from "../components/groups/groupMembers";
 import GroupExpenses from "../components/groups/groupExpenses";
 import GroupOverview from "../components/groups/groupOverview";
-import { getExpenses } from "../api/expensesAPI";
+import { getExpenses } from "../api/expensesApi";
 
 import { TailSpin } from "react-loader-spinner";
 import { LuUsers } from "react-icons/lu";

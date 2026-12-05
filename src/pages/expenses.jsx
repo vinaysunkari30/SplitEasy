@@ -4,7 +4,7 @@ import { TailSpin } from "react-loader-spinner";
 import { LuWallet, LuReceipt, LuUsers } from "react-icons/lu";
 
 import groupsStore from "../store/groupsStore.js";
-import { getExpenses, deleteExpense } from "../api/expensesAPI.js";
+import { getExpenses, deleteExpense } from "../api/expensesApi.js";
 
 const Expenses = () => {
   const groups = groupsStore((state) => state.groups);
