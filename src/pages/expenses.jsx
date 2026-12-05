@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 
 import { TailSpin } from "react-loader-spinner";
-import { LuWallet, LuReceipt, LuUsers, LuTrash2 } from "react-icons/lu";
+import { LuWallet, LuReceipt, LuUsers } from "react-icons/lu";
 
 import groupsStore from "../store/groupsStore.js";
 import { getExpenses, deleteExpense } from "../api/expensesAPI.js";

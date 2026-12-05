@@ -5,7 +5,7 @@ import GroupForms from "../components/forms";
 import GroupOverview from "../components/groupOverview";
 
 import { getPeople } from "../api/peopleApi";
-import { getExpenses } from "../api/expensesApi";
+import { getExpenses } from "../api/expensesAPI.js";
 
 const Group = () => {
   const [activeTab, setActiveTab] = useState("add");
