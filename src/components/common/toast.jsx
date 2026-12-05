@@ -99,21 +99,21 @@ const Toast = ({ id, type = "info", message, onClose, duration = 4000 }) => {
       role={type === "error" ? "alert" : "status"}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`toast-item relative flex w-[350px] max-w-[calc(100vw-32px)] items-center gap-2 sm:gap-3 overflow-hidden rounded-xl border ${style.border} bg-white p-3 sm:p-4 shadow-xl shadow-slate-900/10 ${
+      className={`toast-item relative flex w-[350px] max-w-[calc(100vw-32px)] items-center gap-3 overflow-hidden rounded-xl border ${style.border} bg-white p-4 shadow-xl shadow-slate-900/10 ${
         exiting ? "toast-exit" : entered ? "toast-enter" : "opacity-0"
       }`}
     >
       <div
-        className={`flex border h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xl ${style.icon}`}
+        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xl ${style.icon}`}
       >
         {icons[type] || icons.info}
       </div>
 
-      <div className="">
+      <div className="min-w-0 flex-1 pt-0.5">
         <h4 className={`font-roboto text-sm font-semibold ${style.titleColor}`}>
           {style.title}
         </h4>
-        <p className="break-words text-sm font-medium font-roboto text-slate-600">
+        <p className="break-words text-sm font-medium font-roboto leading-relaxed text-slate-600">
           {message}
         </p>
       </div>

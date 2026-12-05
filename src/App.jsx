@@ -1,17 +1,36 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Navbar from "./components/common/navbar";
+import Login from "./pages/login";
+import Register from "./pages/register";
+import Layout from "./layout/outlet";
 import Home from "./pages/home";
-import Group from "./pages/group";
+import Groups from "./pages/groups";
+import GroupDetails from "./pages/groupDetails";
+import Expenses from "./pages/expenses";
+import ProtectedRoute from "./components/protectedRoute";
+import PublicRoute from "./components/publicRoute";
+import NotFound from "./pages/notFound";
+
 
 const App = () => {
   return (
     <>
       <BrowserRouter>
-        <Navbar />
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/group" element={<Group />} />
+          <Route element={<PublicRoute />}>
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+          </Route>
+
+          <Route element={<ProtectedRoute />}>
+            <Route path="/" element={<Home />} />
+            <Route element={<Layout />}>
+              <Route path="/groups" element={<Groups />} />
+              <Route path="/groups/:id" element={<GroupDetails />} />
+              <Route path="/expenses" element={<Expenses />} />
+            </Route>
+          </Route>
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </>

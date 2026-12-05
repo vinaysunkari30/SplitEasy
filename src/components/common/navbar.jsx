@@ -1,22 +1,27 @@
 import { useState, useEffect, useRef } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
-import { LuHouse } from "react-icons/lu";
-import { MdGroups } from "react-icons/md";
-import { LuArrowLeftRight } from "react-icons/lu";
+import useAuthStore from "../../store/authStore";
+
+import { LuHouse, LuArrowLeftRight } from "react-icons/lu";
+import { MdGroups, MdReceiptLong } from "react-icons/md";
 import { IoMdMoon } from "react-icons/io";
 import { IoSunny } from "react-icons/io5";
+import { FiLogOut } from "react-icons/fi";
 
 const navItems = [
   { name: "Home", path: "/", icon: <LuHouse /> },
-  { name: "Group", path: "/group", icon: <MdGroups /> },
+  { name: "Groups", path: "/groups", icon: <MdGroups /> },
+  { name: "Expenses", path: "/expenses", icon: <MdReceiptLong /> },
 ];
 
 const Navbar = () => {
+  const logout = useAuthStore((state) => state.logout);
   const [isDark, setIsDark] = useState(false);
   const [open, setOpen] = useState(false);
 
   const menuRef = useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -32,6 +37,11 @@ const Navbar = () => {
     };
   }, [open]);
 
+  const onLogout = () => {
+    logout();
+    navigate("/login");
+  };
+
   return (
     <>
       <nav className="fixed z-50 flex justify-between items-center bg-cyan-700 px-3 py-4.5 sm:px-4 md:px-5 sm:py-5 w-full">
@@ -43,26 +53,7 @@ const Navbar = () => {
             Split Easy
           </h1>
         </div>
-        <div className="flex items-center justify-end flex-1 gap-5 sm:gap-4">
-          <div className="hidden sm:flex justify-center min-w-65 gap-3">
-            {navItems.map((tab) => (
-              <NavLink
-                key={tab.path}
-                to={tab.path}
-                onClick={() => {
-                  setOpen(false);
-                }}
-                className={({ isActive }) =>
-                  `flex items-center justify-center gap-2 rounded-xl px-4 py-[9px] font-syne
-                        text-base font-bold tracking-wide transition-colors duration-200 cursor-pointer
-                        ${isActive ? "bg-cyan-600 text-white" : "text-white hover:bg-cyan-100 hover:text-cyan-700"}`
-                }
-              >
-                <span className="text-lg">{tab.icon}</span>
-                {tab.name}
-              </NavLink>
-            ))}
-          </div>
+        <div className="flex items-center justify-end flex-1 gap-5">
           <button
             onClick={() => setIsDark((prev) => !prev)}
             className={`cursor-pointer rounded-full p-1 sm:p-1.5 md:p-2 active:scale-90 transition
@@ -74,6 +65,14 @@ const Navbar = () => {
             ) : (
               <IoMdMoon className="text-white" size={18} />
             )}
+          </button>
+          <button
+            onClick={onLogout}
+            className="hidden sm:flex justify-center items-center gap-2 cursor-pointer rounded-lg border border-cyan-200 bg-cyan-50 px-3 py-2 text-cyan-700 transition-all duration-200 hover:bg-rose-50 hover:border-rose-200 hover:text-rose-600 active:scale-95"
+          >
+            <span className="text-sm md:text-base font-semibold">Logout</span>
+
+            <FiLogOut className="text-[19px]" />
           </button>
           <div
             ref={menuRef}
@@ -98,7 +97,7 @@ const Navbar = () => {
             </button>
             <div
               className={`
-                absolute -right-3 top-full mt-[18.5px] sm:hidden border-l border-b border-cyan-400 flex flex-col justify-start items-center gap-2 max-h-55 w-58 rounded-bl-4xl
+                absolute -right-3 top-full mt-[18.5px] sm:hidden border-l border-b border-cyan-400 flex flex-col justify-start items-center gap-2 min-h-55 w-58 rounded-bl-4xl
                 bg-cyan-50 p-5 shadow-lg transform transition-all duration-300 ease-in-out
                 ${open ? "translate-y-0 opacity-100" : "-translate-y-4 opacity-0 pointer-events-none"}
               `}
@@ -121,6 +120,15 @@ const Navbar = () => {
                     {tab.name}
                   </NavLink>
                 ))}
+                <button
+                  onClick={onLogout}
+                  className="sm:hidden w-full flex justify-center items-center gap-2 cursor-pointer rounded-lg px-3 py-2 border border-cyan-800 bg-cyan-200 text-cyan-800 transition-all duration-200 active:scale-95"
+                >
+                  <span className="text-sm md:text-base font-semibold">
+                    Logout
+                  </span>
+                  <FiLogOut className="text-[18px]" />
+                </button>
               </div>
             </div>
           </div>
