@@ -34,10 +34,7 @@ const Register = () => {
       reset();
       navigate("/");
     } catch (error) {
-      setServerError(
-        error.response?.data?.message ||
-          "Registration failed. Please try again.",
-      );
+      setServerError(error.response?.data?.message);
     } finally {
       setLoading(false);
     }
@@ -48,8 +45,10 @@ const Register = () => {
       <div className="grid w-full min-h-screen md:h-screen md:grid-cols-2">
         <div className="hidden md:block md:h-screen">
           <img
-            src="/register-large.png"
-            alt="Register illustration"
+            src="/register-large.webp"
+            alt="Split Easy Register"
+            loading="lazy"
+            decoding="async"
             className="hidden md:block w-full h-full object-cover"
           />
         </div>

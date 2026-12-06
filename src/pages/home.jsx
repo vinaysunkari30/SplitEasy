@@ -5,8 +5,8 @@ const Home = () => {
   return (
     <>
       <Navbar />
-      <section className="h-screen bg-[url('/images/HeroBackground.png')] bg-cover bg-[position:65%_center] bg-no-repeat pt-18.5 md:bg-center">
-        <div className="h-full flex items-center bg-white/20">
+      <section className="h-screen bg-[url('/HeroBackground.webp')] bg-cover bg-[position:65%_center] bg-no-repeat pt-18.5 md:bg-center">
+        <div className="h-full flex items-center">
           <div className="px-5 sm:px-10 md:px-16 w-full flex flex-col items-center sm:items-start">
             <h1 className="font-syne max-w-md text-center sm:text-left text-3xl leading-tight font-bold text-slate-900 sm:text-4xl">
               Split expenses,

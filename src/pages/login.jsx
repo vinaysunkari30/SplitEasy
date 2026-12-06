@@ -30,7 +30,7 @@ const Login = () => {
     try {
       setLoading(true);
       setServerError("");
-
+      console.log("Entered");
       const response = await loginUser(data);
 
       setAuth(response.user, response.token);
@@ -49,7 +49,13 @@ const Login = () => {
     <div className="flex min-h-screen items-center justify-center bg-sky-50">
       <div className="grid w-full h-screen md:grid-cols-2">
         <div className="h-screen hidden md:block">
-          <img src="/login.png" className="h-full w-full object-cover" />
+          <img
+            src="/login.webp"
+            alt="Split Easy Login"
+            className="h-full w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div className="flex items-center justify-center py-5 px-5 md:px-7 h-full">
           <div className="w-full max-w-md">
