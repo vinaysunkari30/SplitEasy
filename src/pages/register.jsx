@@ -46,7 +46,7 @@ const Register = () => {
 
   return (
     <>
-      <div className="min-h-screen bg-sky-50 md:h-screen md:overflow-hidden">
+      <div className="h-screen bg-sky-50 md:h-screen md:overflow-hidden">
         <div className="grid w-full min-h-screen md:h-screen md:grid-cols-2">
           <div className="hidden md:block md:h-screen">
             <img

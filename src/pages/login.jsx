@@ -46,7 +46,7 @@ const Login = () => {
 
   return (
     <>
-      <div className="flex min-h-screen justify-center items-center bg-sky-50">
+      <div className="flex h-screen justify-center items-center bg-sky-50">
         <div className="grid w-full h-screen md:grid-cols-2">
           <div className="h-screen hidden md:block">
             <img
