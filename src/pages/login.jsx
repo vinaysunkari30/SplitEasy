@@ -95,7 +95,7 @@ const Login = () => {
                     },
                   }}
                   error={errors.email}
-                  inputClass="py-3 rounded-xl"
+                  inputClass="py-4 sm:py-3.5 rounded-xl"
                 />
                 <div className="relative">
                   <TextInput
@@ -109,12 +109,12 @@ const Login = () => {
                     }}
                     error={errors.password}
                     icon={FiLock}
-                    inputClass="py-3 rounded-xl pr-12"
+                    inputClass="py-4 sm:py-3.5 rounded-xl pr-12"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-[1px] bg-slate-100 rounded-r-xl top-6 sm:top-7 outline-none cursor-pointer text-slate-400 transition py-3 pl-3 pr-4 hover:text-cyan-700"
+                    className="absolute right-[1px] bg-slate-100 rounded-r-xl top-6 sm:top-7 outline-none cursor-pointer text-slate-400 transition py-4 sm:py-3.5 pl-3 pr-4 hover:text-cyan-700"
                   >
                     {showPassword ? (
                       <BsEyeSlash size={18} />

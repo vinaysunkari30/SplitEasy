@@ -38,7 +38,7 @@ const TextInput = ({
           type={type}
           placeholder={placeholder}
           {...register(name, rules)}
-          className={`${inputClass} w-full rounded-lg font-roboto border p-3 ${
+          className={`${inputClass} w-full rounded-lg font-roboto border px-3 py-2.5 ${
             Icon ? "pl-10" : ""
           } text-sm outline-none transition-colors
             ${

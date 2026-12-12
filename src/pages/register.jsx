@@ -46,9 +46,9 @@ const Register = () => {
 
   return (
     <>
-      <div className="h-screen bg-sky-50 md:h-screen md:overflow-hidden">
-        <div className="grid w-full min-h-screen md:h-screen md:grid-cols-2">
-          <div className="hidden md:block md:h-screen">
+      <div className="h-screen bg-sky-50 md:overflow-hidden">
+        <div className="grid w-full h-screen md:grid-cols-2">
+          <div className="hidden md:block h-screen">
             <img
               src="/register-large.webp"
               alt="Split Easy Register"
@@ -96,6 +96,7 @@ const Register = () => {
                     },
                   }}
                   error={errors.name}
+                  inputClass="py-4 sm:py-3.5 rounded-xl"
                 />
                 <TextInput
                   label="Email address"
@@ -112,6 +113,7 @@ const Register = () => {
                     },
                   }}
                   error={errors.email}
+                  inputClass="py-4 sm:py-3.5 rounded-xl"
                 />
                 <div className="relative">
                   <TextInput
@@ -129,11 +131,12 @@ const Register = () => {
                       },
                     }}
                     error={errors.password}
+                    inputClass="py-4 sm:py-3.5 rounded-xl"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-[1px] bg-slate-100 rounded-r-xl top-6 sm:top-7 outline-none text-slate-400 cursor-pointer transition-colors py-2.5 pl-3 pr-4 hover:text-cyan-600"
+                    className="absolute right-[1px] bg-slate-100 rounded-r-xl top-6 sm:top-7 outline-none text-slate-400 cursor-pointer transition-colors py-4 sm:py-3.5 pl-3 pr-4 hover:text-cyan-600"
                     aria-label={
                       showPassword ? "Hide password" : "Show password"
                     }
