@@ -19,8 +19,8 @@ const Groups = () => {
   const fetchGroups = groupsStore((state) => state.fetchGroups);
   const addGroup = groupsStore((state) => state.addGroup);
   const [openMenuId, setOpenMenuId] = useState(null);
-
   const { toasts, addToast, removeToast } = useToast();
+
   const {
     register,
     handleSubmit,
@@ -38,7 +38,7 @@ const Groups = () => {
         await fetchGroups();
       } catch (error) {
         addToast(
-          error.response?.data?.message || "Failed to load groups.",
+          error.response?.data?.message || "Failed to load groups",
           "error",
         );
       }
@@ -49,6 +49,7 @@ const Groups = () => {
 
   const addMember = () => {
     const name = memberName.trim();
+
     if (!name) return;
 
     if (members.some((member) => member.toLowerCase() === name.toLowerCase())) {
@@ -56,6 +57,7 @@ const Groups = () => {
       setMemberName("");
       return;
     }
+
     setMembers((prev) => [...prev, name]);
     setMemberName("");
   };
@@ -66,10 +68,12 @@ const Groups = () => {
 
   const onSubmit = async (data) => {
     const validMembers = members.filter((member) => member.trim() !== "");
+
     if (validMembers.length < 2) {
       addToast("Please add at least 2 friends", "warning");
       return;
     }
+
     const newGroup = {
       name: data.groupName.trim(),
       category: data.category.trim(),
@@ -79,13 +83,15 @@ const Groups = () => {
 
     try {
       await addGroup(newGroup);
+
       addToast(`${newGroup.name} group created successfully!`, "success");
+
       setMembers([]);
       reset();
       setIsModalOpen(false);
     } catch (error) {
       addToast(
-        error.response?.data?.message || "Failed to create group.",
+        error.response?.data?.message || "Failed to create group",
         "error",
       );
     }
@@ -93,19 +99,23 @@ const Groups = () => {
 
   return (
     <>
-      <section className="bg-slate-50 min-h-screen pt-21 sm:pt-22 md:pt-23 lg:pt-24 px-3 md:px-4 pb-5">
+      <section className="bg-slate-50 dark:bg-slate-950 min-h-screen pt-21 sm:pt-22 md:pt-23 lg:pt-24 px-3 md:px-4 pb-5">
         <div className="flex justify-between items-center gap-3 w-full rounded-full mb-1.5">
           <div className="flex items-center gap-2">
             <span className="rounded-xl bg-cyan-500 p-2 md:p-3 text-white">
               <LuUsers className="text-lg md:text-xl" />
             </span>
-            <h1 className="font-roboto font-bold text-cyan-700 sm:text-lg md:text-xl">
+
+            <h1 className="font-roboto font-bold text-cyan-700 dark:text-cyan-400 sm:text-lg md:text-xl">
               My Groups
             </h1>
-            <span className="text-amber-700 bg-amber-100 border border-amber-200 text-sm md:text-base md:h-6 md:w-6 font-roboto font-medium h-5 w-5 rounded-full flex justify-center">
-              {groups.length}
-            </span>
+            {groups.length > 0 && (
+              <span className="text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 text-sm md:text-base md:h-6 md:w-6 font-roboto font-medium h-5 w-5 rounded-full flex justify-center">
+                {groups.length}
+              </span>
+            )}
           </div>
+
           {groups.length > 0 ? (
             <button
               onClick={() => setIsModalOpen(true)}
@@ -119,8 +129,8 @@ const Groups = () => {
           )}
         </div>
 
-        <div className="h-[1px] border border-slate-200 rounded-full w-full"></div>
-
+        <div className="h-[1px] border border-slate-200 dark:border-slate-700 rounded-full w-full"></div>
+        
         {loading ? (
           <div className="h-[70vh] flex flex-col justify-center items-center">
             <TailSpin
@@ -130,15 +140,16 @@ const Groups = () => {
               ariaLabel="loading"
               visible={true}
             />
-            <p className="mt-2.5 text-center font-syne text-lg md:text-xl text-slate-500">
-              Loading your groups...
+            <p className="mt-2.5 text-center font-roboto text-lg md:text-xl text-slate-500 dark:text-slate-400">
+              Getting your groups...
             </p>
           </div>
         ) : groups.length === 0 ? (
           <div className="h-[60vh] flex flex-col justify-center items-center gap-3">
-            <h1 className="font-roboto text-base md:text-lg text-center text-slate-700 font-medium ">
-              Groups Not Found
+            <h1 className="font-roboto text-base md:text-lg text-center text-slate-700 dark:text-slate-200 font-medium">
+              Sorry, No Groups Found
             </h1>
+
             <button
               onClick={() => setIsModalOpen(true)}
               className="flex justify-center items-center gap-1 cursor-pointer tracking-wide font-syne font-medium px-2 pr-3 py-2 md:py-2 text-white bg-cyan-600 hover:bg-cyan-700 rounded-3xl transition active:scale-85"
@@ -208,7 +219,7 @@ const Groups = () => {
           />
 
           <div>
-            <label className="font-roboto text-sm font-medium text-slate-700">
+            <label className="font-roboto text-sm font-medium text-slate-700 dark:text-slate-300">
               Friends (2-6 members)
             </label>
 
@@ -217,13 +228,13 @@ const Groups = () => {
                 {members.map((member) => (
                   <div
                     key={member}
-                    className="flex items-center gap-2 rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1.5 text-xs font-medium text-cyan-800"
+                    className="flex items-center gap-2 rounded-full border border-cyan-200 dark:border-cyan-800 bg-cyan-50 dark:bg-cyan-950 px-3 py-1.5 text-xs font-medium text-cyan-800 dark:text-cyan-300"
                   >
                     <span>{member}</span>
                     <button
                       type="button"
                       onClick={() => removeMember(member)}
-                      className="cursor-pointer text-cyan-600 transition hover:text-rose-600"
+                      className="cursor-pointer text-cyan-600 dark:text-cyan-400 transition hover:text-rose-600 dark:hover:text-rose-400"
                     >
                       <IoClose size={15} />
                     </button>
@@ -232,17 +243,20 @@ const Groups = () => {
               </div>
 
               {members.length === 6 ? (
-                <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2">
-                  <LuUsers className="shrink-0 text-emerald-600" size={18} />
+                <div className="flex items-center gap-2 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950 px-3 py-2">
+                  <LuUsers
+                    className="shrink-0 text-emerald-600 dark:text-emerald-400"
+                    size={18}
+                  />
                   <div>
-                    <p className="text-xs font-semibold text-emerald-700">
+                    <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                       Group is full!
                     </p>
-                    <p className="text-[10px] text-emerald-600">
+                    <p className="text-[10px] text-emerald-600 dark:text-emerald-400">
                       You've added the maximum of 6 members.
                     </p>
                   </div>
-                  <span className="ml-auto rounded-full bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-700">
+                  <span className="ml-auto rounded-full bg-emerald-100 dark:bg-emerald-900 px-2 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                     6/6
                   </span>
                 </div>
@@ -259,7 +273,7 @@ const Groups = () => {
                       }
                     }}
                     placeholder="Enter friend's name"
-                    className="flex-2 border-b border-slate-400 p-2 pb-1 font-roboto text-sm text-slate-800 outline-none transition focus:border-cyan-600"
+                    className="flex-2 border-b border-slate-400 dark:border-slate-600 p-2 pb-1 font-roboto text-sm text-slate-800 dark:text-slate-100 bg-transparent placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none transition focus:border-cyan-600"
                   />
 
                   <button
@@ -277,7 +291,7 @@ const Groups = () => {
               {members.length === 6 ? (
                 ""
               ) : (
-                <p className="text-[11px] ml-1 font-roboto text-slate-500">
+                <p className="text-[11px] ml-1 font-roboto text-slate-500 dark:text-slate-400">
                   Enter name and Press Enter or Add button
                 </p>
               )}
@@ -291,7 +305,7 @@ const Groups = () => {
                 setIsModalOpen(false);
                 reset();
               }}
-              className="cursor-pointer rounded-lg border border-slate-300 px-3 py-1.5 font-roboto text-sm text-slate-600 transition hover:bg-rose-500 hover:text-white md:py-2"
+              className="cursor-pointer rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-1.5 font-roboto text-sm text-slate-600 dark:text-slate-300 transition hover:bg-rose-500 hover:text-white md:py-2"
             >
               Cancel
             </button>

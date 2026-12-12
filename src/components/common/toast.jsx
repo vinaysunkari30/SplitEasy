@@ -12,31 +12,31 @@ const icons = {
 const styles = {
   success: {
     title: "Success",
-    border: "border-emerald-200",
-    icon: "bg-emerald-100 text-emerald-600",
+    border: "border-emerald-200 dark:border-emerald-900",
+    icon: "bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400",
     bar: "bg-emerald-500",
-    titleColor: "text-emerald-700",
+    titleColor: "text-emerald-700 dark:text-emerald-400",
   },
   error: {
     title: "Error",
-    border: "border-rose-200",
-    icon: "bg-rose-100 text-rose-600",
+    border: "border-rose-200 dark:border-rose-900",
+    icon: "bg-rose-100 text-rose-600 dark:bg-rose-950 dark:text-rose-400",
     bar: "bg-rose-500",
-    titleColor: "text-rose-700",
+    titleColor: "text-rose-700 dark:text-rose-400",
   },
   warning: {
     title: "Warning",
-    border: "border-amber-200",
-    icon: "bg-amber-100 text-amber-600",
+    border: "border-amber-200 dark:border-amber-900",
+    icon: "bg-amber-100 text-amber-600 dark:bg-amber-950 dark:text-amber-400",
     bar: "bg-amber-500",
-    titleColor: "text-amber-700",
+    titleColor: "text-amber-700 dark:text-amber-400",
   },
   info: {
     title: "Information",
-    border: "border-blue-200",
-    icon: "bg-blue-100 text-blue-600",
+    border: "border-blue-200 dark:border-blue-900",
+    icon: "bg-blue-100 text-blue-600 dark:bg-blue-950 dark:text-blue-400",
     bar: "bg-blue-500",
-    titleColor: "text-blue-700",
+    titleColor: "text-blue-700 dark:text-blue-400",
   },
 };
 
@@ -73,7 +73,7 @@ const Toast = ({ id, type = "info", message, onClose, duration = 4000 }) => {
     clearTimeout(timerRef.current);
     remainingRef.current = Math.max(
       0,
-      remainingRef.current - (Date.now() - startTimeRef.current)
+      remainingRef.current - (Date.now() - startTimeRef.current),
     );
   };
 
@@ -99,7 +99,7 @@ const Toast = ({ id, type = "info", message, onClose, duration = 4000 }) => {
       role={type === "error" ? "alert" : "status"}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`toast-item relative flex w-[350px] max-w-[calc(100vw-32px)] items-center gap-3 overflow-hidden rounded-xl border ${style.border} bg-white p-4 shadow-xl shadow-slate-900/10 ${
+      className={`toast-item relative flex w-[350px] max-w-[calc(100vw-32px)] items-center gap-3 overflow-hidden rounded-xl border ${style.border} bg-white dark:bg-slate-900 p-4 shadow-xl shadow-slate-900/10 ${
         exiting ? "toast-exit" : entered ? "toast-enter" : "opacity-0"
       }`}
     >
@@ -113,7 +113,7 @@ const Toast = ({ id, type = "info", message, onClose, duration = 4000 }) => {
         <h4 className={`font-roboto text-sm font-semibold ${style.titleColor}`}>
           {style.title}
         </h4>
-        <p className="break-words text-sm font-medium font-roboto leading-relaxed text-slate-600">
+        <p className="break-words text-sm font-medium font-roboto leading-relaxed text-slate-600 dark:text-slate-300">
           {message}
         </p>
       </div>
@@ -122,12 +122,12 @@ const Toast = ({ id, type = "info", message, onClose, duration = 4000 }) => {
         type="button"
         onClick={handleClose}
         aria-label="Close notification"
-        className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition-all duration-200 hover:bg-slate-100 hover:text-slate-700 active:scale-90"
+        className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-400 dark:text-slate-500 transition-all duration-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200 active:scale-90"
       >
         <FiX />
       </button>
 
-      <div className="absolute bottom-0 left-0 h-0.5 w-full bg-slate-100">
+      <div className="absolute bottom-0 left-0 h-0.5 w-full bg-slate-100 dark:bg-slate-800">
         <div
           className={`toast-progress h-full ${style.bar}`}
           style={{ animationDuration: `${duration}ms` }}

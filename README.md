@@ -1,14 +1,14 @@
 # SplitEasy – Expense Sharing App
 
-SplitEasy is a simple expense-sharing application that helps friends manage group expenses during trips, parties, hostel stays, and other activities.
+SplitEasy helps friends manage shared expenses during trips, parties, hostel stays, and other group activities
 
 ## Features
 
-- Create groups and add friends.
-- Add and delete group expenses.
+- Create groups and add members.
+- Add and delete expenses.
 - Track total group spending.
-- View individual member contributions.
-- Check who owes money and who gets money back.
+- View individual contributions.
+- Calculate who owes and who receives money.
 - Responsive design for mobile and desktop.
 - Toast notifications for user actions.
 
@@ -28,13 +28,14 @@ SplitEasy is a simple expense-sharing application that helps friends manage grou
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/vinaysunkari30/SplitEasy.git
+git clone https://github.com/vinaysunkari30/SplitEasy.git - Frontend
+git clone https://github.com/vinaysunkari30/SplitEasy-Backend - Backend
 ```
 
 **2. Navigate to the project folder**
 
 ```bash
-cd splitEasy
+cd You project folder
 ```
 
 **3. Install dependencies**
@@ -47,14 +48,12 @@ npm install
 
 ```bash
 npm run dev
-    or
-npm start
 ```
 
-Application Live link: https://split-easy-ochre.vercel.app/
+## Live Demo - https://split-easy-ochre.vercel.app/
 
 ## Author
 
-Vinay Sunkari - Fullstack/MERN Stack Developer
+**Vinay Sunkari** – Full Stack / MERN Stack Developer
 
-GitHub: https://github.com/vinaysunkari30
+- GitHub: https://github.com/vinaysunkari30

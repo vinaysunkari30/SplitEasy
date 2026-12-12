@@ -9,24 +9,31 @@ import {
 const groupsStore = create((set) => ({
   groups: [],
   loading: false,
+  error: null,
 
   fetchGroups: async () => {
-    set({ loading: true });
-
     try {
+      set({ loading: true, error: null });
+
       const response = await getGroups();
-      set({ groups: response.groups });
+      set({
+        groups: response.groups || [],
+        loading: false,
+      });
     } catch (error) {
+      set({
+        error: error.response?.data?.message || "Failed to fetch groups.",
+        loading: false,
+      });
+
       throw error;
-    } finally {
-      set({ loading: false });
     }
   },
 
   addGroup: async (groupData) => {
-    set({ loading: true });
-
     try {
+      set({ loading: true, error: null });
+
       const response = await createGroup(groupData);
 
       set((state) => ({
@@ -34,30 +41,57 @@ const groupsStore = create((set) => ({
       }));
 
       return response.group;
+    } catch (error) {
+      set({
+        error: error.response?.data?.message || "Failed to add group.",
+      });
+      throw error;
     } finally {
       set({ loading: false });
     }
   },
 
   editGroup: async (groupId, groupData) => {
-    const response = await updateGroup(groupId, groupData);
+    try {
+      set({ loading: true, error: null });
+      const response = await updateGroup(groupId, groupData);
+      set((state) => ({
+        groups: [
+          response.group,
+          ...state.groups.filter((group) => group._id !== groupId),
+        ],
+      }));
 
-    set((state) => ({
-      groups: [
-        response.group,
-        ...state.groups.filter((group) => group._id !== groupId),
-      ],
-    }));
+      return response.group;
+    } catch (error) {
+      set({
+        error: error.response?.data?.message || "Failed to update group.",
+      });
 
-    return response.group;
+      throw error;
+    } finally {
+      set({ loading: false });
+    }
   },
 
   removeGroup: async (groupId) => {
-    await deleteGroup(groupId);
+    try {
+      set({ loading: true, error: null });
 
-    set((state) => ({
-      groups: state.groups.filter((group) => group._id !== groupId),
-    }));
+      await deleteGroup(groupId);
+
+      set((state) => ({
+        groups: state.groups.filter((group) => group._id !== groupId),
+      }));
+    } catch (error) {
+      set({
+        error: error.response?.data?.message || "Failed to delete group.",
+      });
+
+      throw error;
+    } finally {
+      set({ loading: false });
+    }
   },
 }));
 

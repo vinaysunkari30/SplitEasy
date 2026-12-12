@@ -10,7 +10,7 @@ const menuItems = [
 
 const Sidebar = () => {
   return (
-    <aside className="fixed z-10 sm:w-45 md:w-50 lg:w-56 pt-20 bg-cyan-900 h-screen hidden sm:block">
+    <aside className="fixed z-10 sm:w-45 md:w-50 lg:w-56 pt-20 bg-cyan-900 dark:bg-slate-800 h-screen hidden sm:block">
       <nav className="space-y-3 flex flex-col justify-center items-center md:gap-1 mt-2 md:mt-4">
         {menuItems.map((item) => (
           <NavLink
@@ -18,7 +18,11 @@ const Sidebar = () => {
             to={item.path}
             className={({ isActive }) =>
               `flex w-[80%] md:w-[75%] items-center gap-3 rounded-xl px-3 py-1 transition-colors duration-200
-              ${isActive ? "bg-cyan-600 text-white shadow-sm" : "text-white hover:bg-cyan-700 hover:text-white"}`
+              ${
+                isActive
+                  ? "bg-cyan-600 text-white shadow-sm"
+                  : "text-white hover:bg-cyan-700 hover:text-white dark:hover:bg-slate-800 dark:hover:text-white"
+              }`
             }
           >
             <span className="rounded-xl p-2 text-xl text-white md:text-2xl">

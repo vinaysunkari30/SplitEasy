@@ -14,7 +14,7 @@ const TextInput = ({
     <div className={`w-full ${className}`}>
       <label
         htmlFor={name}
-        className="mb-0.5 block text-sm sm:text-base font-medium font-roboto text-slate-700"
+        className="mb-0.5 block text-sm sm:text-base font-medium font-roboto text-slate-700 dark:text-slate-300"
       >
         {label}{" "}
         {label === "Category" && (
@@ -29,7 +29,7 @@ const TextInput = ({
           <Icon
             size={18}
             strokeWidth={1.4}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500"
           />
         )}
 
@@ -43,9 +43,9 @@ const TextInput = ({
           } text-sm outline-none transition-colors
             ${
               error
-                ? "border-rose-500 focus:ring-2 focus:ring-rose-100"
-                : "border-slate-300 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-50"
-            }`}
+                ? "border-rose-500 focus:ring-2 focus:ring-rose-100 dark:focus:ring-rose-950"
+                : "border-slate-300 dark:border-slate-600 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-50 dark:focus:ring-cyan-950"
+            } bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500`}
         />
       </div>
 

@@ -19,3 +19,8 @@ export const deleteGroup = async (groupId) => {
   const response = await api.delete(`/groups/${groupId}`);
   return response.data;
 };
+
+export const getGroupSettlements = async (groupId) => {
+  const response = await api.get(`/groups/${groupId}/settlements`);
+  return response.data;
+};
