@@ -50,7 +50,7 @@ npm install
 npm run dev
 ```
 
-## Live Demo - https://split-easy-ochre.vercel.app/
+## Live Demo - https://split-easy-steel.vercel.app/
 
 ## Author
 
